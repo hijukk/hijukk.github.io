@@ -1,123 +1,232 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-  <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ site.description }}">
-    {% if site.keywords %}
-    <meta name="keywords" content="{{ site.keywords }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
-    {% endif %}
-
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
-
-    <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
-    {% if site.auto_dark_mode %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
-    {% endif %}
-
-  </head>
-  <body>
-    <div class="wrapper">
-      <header>
-        
-        {% if site.avatar %}
-        <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
-        {% endif %}
-
-        <h1>{{ site.title }}</h1>
-
-        {% if site.position %}
-        <position style="font-size:1.10rem;">{{ site.position }}</position>
-        <br>
-        {% endif %}
-        {% if site.affiliation %}
-        <a href="{{ site.affiliation_link }}" rel="noopener"><autocolor>{{ site.affiliation }}</autocolor></a>
-        <br>
-        {% endif %}
-        {% if site.email %}
-        <email>{{ site.email }}</email>
-        {% endif %}
-
-        <br>
-        <br>
-        <div class="social-icons">
-        {% if site.google_scholar %}
-        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
-          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-        </a>  
-        {% endif %}
-
-        {% if site.cv_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.cv_link }}">
-          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-        </a>
-        {% endif %}
-
-        {% if site.github_link %}
-        <a style="margin: 0 5px 0 0" href="{{ site.github_link }}">
-          <i class="fab fa-github"></i>
-        </a>
-        {% endif %}
-
-        {% if site.linkedin %}
-        <a style="margin: 0 5px 0 0" href="{{ site.linkedin }}">
-          <i class="fab fa-linkedin"></i>
-        </a>
-        {% endif %}
-
-        {% if site.twitter %}
-        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
-          <i class="fab fa-x-twitter"></i>
-        </a>
-        {% endif %}
-        </div>
-        <br>
-
-      </header>
-      <section>
-
-      {{ content }}
-
-      <br>
-
-      {% if site.enable_footnote %}
-      <p><small>Powered by Jekyll and <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.</small></p>
-      {% endif %}
-
-      </section>
-      <footer>
-        
-      </footer>
-    </div>
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
-    {% if site.google_analytics %}
-    <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-      ga('create', '{{ site.google_analytics }}', 'auto');
-      ga('send', 'pageview');
-    </script>
-    {% endif %}
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heeju Ko — Robotics &amp; Computer Vision</title>
+<meta name="description" content="Heeju Ko, Ph.D. student at Korea University. Research in dexterous manipulation, vision-language navigation and physical AI.">
+<link rel="canonical" href="https://hijukk.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff591e'/%3E%3Cpath stroke='white' stroke-width='4' d='M9 6v20M23 6v20M9 16h14'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20211f;--hot:#fa531b;--muted:#595b56;--line:#d6d6cd;--paper:#faf9f4}
+body{margin:auto;width:min(1120px,88%);background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#bf3907}
+::selection{background:#ffccb3}header,nav,.links,footer,.brand,.note{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:25px 0;font-size:14px}
+header,.note,article{border-bottom:1px solid var(--line)}
+.brand{font-size:20px;letter-spacing:-.8px;font-weight:700;gap:10px}
+nav{gap:35px}nav a:last-child{border:1px solid;padding:6px 17px;border-radius:22px}
+.hero{display:grid;grid-template-columns:50% 50%;align-items:center;padding:48px 0 44px}
+h1,h2,h3{font:normal 1em/1.06 Georgia,'Times New Roman',serif;margin:0;letter-spacing:-.05em}
+h1{font-size:clamp(74px,8.6vw,116px);margin:14px 0 22px;letter-spacing:-.065em}
+h1 span,.note i,.links span{color:var(--hot)}
+.label,small,.note b{font:600 12px/1.5 'Courier New',monospace;letter-spacing:.09em;text-transform:uppercase}
+.label:before{content:'';display:inline-block;width:25px;height:2px;vertical-align:middle;background:var(--hot);margin-right:11px}
+p{color:var(--muted);max-width:495px;margin:12px 0}
+.bio p{font-size:clamp(16px,1.36vw,18px);line-height:1.62;letter-spacing:-.015em}
+strong{font-weight:600;color:var(--ink)}
+.links{gap:24px;margin-top:26px;font-size:15px;font-weight:bold;flex-wrap:wrap}
+.links a{border-bottom:1px solid #bbb;padding-bottom:2px}
+.links span{margin-left:4px}
+button{border:0;background:none;padding:0;color:inherit;cursor:pointer;font:inherit}
+#demo{width:100%;position:relative;touch-action:pan-y}
+#demo svg{display:block;width:100%;background:radial-gradient(#cecec6 .85px,transparent 1px) center/18px 18px;mask-image:linear-gradient(90deg,transparent,#000 11%,#000 91%,transparent)}
+#hint{font:13px monospace;display:inline-flex;gap:9px;align-items:center;margin-top:5px;color:var(--muted)}
+#hint:before{content:'✦';color:var(--hot);font-size:19px}
+.note{gap:24px;padding:19px 0;border-top:1px solid var(--line)}
+.note b{color:#b93405;display:flex;align-items:center;gap:9px}
+.note b:before{content:'';background:var(--hot);width:7px;height:7px;border-radius:100%}
+.note i{margin-left:auto;font:22px Arial}
+h2{font-size:clamp(38px,4vw,54px);margin:58px 0 4px}
+article{display:grid;grid-template-columns:23% 1fr;gap:4%;align-items:center;padding:36px 0}
+.art{background:#efeee7;border-radius:10px;width:100%}
+small{color:#b83708}h3{font-size:clamp(26px,2.35vw,34px);margin:9px 0 12px;letter-spacing:-.033em}
+article p{max-width:720px;font-size:16px;margin:6px 0}
+article .links{margin-top:14px;font-size:14px}
+summary{cursor:pointer;width:fit-content;font-weight:bold;font-size:14px;margin-top:14px}
+footer{color:var(--muted);padding:36px 0 48px}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding:42px 0 23px}.bio p{max-width:600px}#demo{max-width:490px;margin:15px auto 0}
+nav{gap:16px}header{padding:17px 0}.note{gap:12px;font-size:14px}.note b{font-size:11px}
+article{grid-template-columns:1fr;gap:20px}.art{height:170px}h2{margin-top:40px}.links{gap:18px}
+}
+@media(max-width:520px){nav a:first-child{display:none}.brand{font-size:17px;gap:6px}nav{gap:12px;font-size:13px}nav a:last-child{padding:4px 10px}h1{font-size:20vw}.label{font-size:11px}footer{font-size:12px}.note i{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+<header>
+<a href="#top" class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g stroke="#222" stroke-width="3" fill="none" stroke-linejoin="round"><path d="M16 1v8M11 5h10M12 9l-8 7 4 9M20 9l8 7-4 9"/></g><rect x="11" y="19" width="10" height="10" rx="2" fill="#fa531b"/></svg>Heeju Ko</a>
+<nav><a href="#about">About</a><a href="#papers">Publications</a><a href="mailto:heejuko0203@gmail.com">Contact <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></a></nav>
+</header>
+<main>
+<section class="hero" id="about">
+<div class="bio">
+<div class="label">Robotics &amp; Computer Vision</div>
+<h1>Heeju Ko<span>.</span></h1>
+<p>I’m a Ph.D. student in Artificial Intelligence at <strong>Korea University</strong>, advised by <strong>Prof. Sangpil Kim</strong> in the Computer Vision Lab.</p>
+<p>I study how robots use vision and language to navigate unfamiliar spaces and grasp everyday objects.</p>
+<div class="links"><a href="mailto:heejuko0203@gmail.com">Email<span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></span></a><a href="https://github.com/hijukk">GitHub<span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></span></a><a href="https://www.linkedin.com/in/heeju-ko-432132292/">LinkedIn<span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></span></a></div>
+</div>
+<button id="demo" aria-label="Pick up the cube" aria-pressed="false">
+<svg viewBox="0 0 560 420" aria-hidden="true" fill="#faf9f4" stroke="#232421" stroke-width="2.2" stroke-linejoin="round">
+<defs>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V4" stroke-width="1.3"/></pattern>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#dedfd9"/><stop offset=".28" stop-color="#fff"/><stop offset=".7" stop-color="#efeee8"/><stop offset="1" stop-color="#aaa9a4"/></linearGradient>
+<g id="joint">
+<circle r="38" fill="#282a27"/><circle r="35" cy="-3" fill="url(#metal)"/><circle r="29" cy="-3" fill="#faf9f4"/>
+<circle r="20" cy="-3" fill="#272825"/><circle r="16" cy="-3" fill="url(#hatch)" stroke="#eee"/>
+<circle r="10" cy="-3" fill="#fa531b"/><circle r="4" cy="-3" fill="#222"/>
+<path d="M0 -30v5M0 19v5M-27 -3h5M22 -3h5" stroke-width="3"/>
+</g>
+<g id="jaw"><path d="M0 0l-15 19 7 30h8l-2-27L9 8Z" fill="url(#metal)"/><path d="M-8 30h9v21h-7Z" fill="#222"/><circle cx="1" cy="6" r="3"/></g>
+</defs>
+<g stroke="#999b92" stroke-width="1" fill="none">
+<path d="M50 373h452M59 68h14m-7-7v14M489 68h14m-7-7v14M59 373h14m-7-7v14M489 373h14m-7-7v14"/>
+<path d="M85 327A293 293 0 0 1 464 53M150 88V374M90 342H470" stroke-dasharray="4 6"/>
+</g>
+<ellipse cx="387" cy="373" rx="91" ry="9" fill="url(#hatch)" stroke="none"/>
+<ellipse id="shadow" cx="150" cy="373" rx="48" ry="6" fill="url(#hatch)" stroke="none"/>
+<g transform="translate(385 285)">
+<path d="M-74 86v-13l20-10 13-27h82l13 27 20 10v13Z" fill="url(#metal)"/>
+<path d="M-74 74H74v12H-74Z" fill="url(#hatch)"/>
+<path d="M-52 63H52M-47 53H47M-41 37h82" />
+<path d="M-40 45V0a40 40 0 0 1 80 0v45Z" fill="url(#metal)"/>
+<path d="M-39 40h78" stroke="#fa531b" stroke-width="5"/>
+<path d="M-49 80h14m70 0h14" stroke-width="5"/>
+</g>
+<g id="upper">
+<path d="M18 -26Q44 -48 88 -42T204 -23" fill="none" stroke-width="8"/>
+<path d="M0 -34H35L58 -24H164L190 -31H218V31H190L164 24H58L35 34H0Z" fill="url(#metal)"/>
+<path d="M52 20H172L192 30H34Z" fill="url(#hatch)"/>
+<path d="M51 -26V26M59 -23V23M157 -23V23M166 -23V23" stroke-width="1.3"/>
+<path d="M71 -12H146V12H71Z" fill="#f8f7f0" stroke-width="1"/>
+<path d="M79 -6V6M85 -6V6M91 -6V6M97 -6V6M103 -6V6" stroke-width="3"/>
+<path d="M119 -5H138V5H119Z" fill="#fa531b" stroke="none"/>
+</g>
+<g id="lower">
+<path d="M10 20C72 63 153 21 192 24" fill="none" stroke-width="6"/>
+<path d="M0 -33H41L65 -20 164 -17 188 -23H206V23H188L164 17 65 20 41 33H0Z" fill="url(#metal)"/>
+<path d="M38 -32V32M46 -30V30M60 -22V22M155 -17V17M163 -17V17"/>
+<path d="M68 0H145" stroke-width="8"/><path d="M73 0H140" stroke="#faf9f4" stroke-width="2"/>
+<path d="M168 -18V18" stroke="#fa531b" stroke-width="6"/>
+</g>
+<use href="#joint" x="385" y="285"/><use id="elbow" href="#joint"/>
+<g id="cube" stroke="#b93506" stroke-width="1.6">
+<path d="M-31 -23L-15 -32H31V21L16 31H-31Z" fill="#ff9259"/>
+<path d="M16 -23L31 -32V21L16 31Z" fill="#d73d09"/>
+<path d="M-31 -23H16V31H-31Z" fill="#ff601c"/>
+<path d="M-30 -22H15V30M15 -22L30 -31" fill="none" stroke="#ffb286"/>
+</g>
+<g id="wrist">
+<path d="M-20 0H20V36L29 44V55H-29V44L-20 36Z" fill="url(#metal)"/>
+<path d="M-20 28H20M-20 35H20M-27 46H27" stroke-width="4"/>
+<use href="#joint" transform="scale(.72)"/>
+<rect x="-47" y="49" width="94" height="10" rx="3" fill="url(#metal)"/><path d="M-43 54H43"/>
+<use id="left" href="#jaw"/><use id="right" href="#jaw"/>
+</g>
+</svg>
+<span id="hint">Move your cursor · Click to grasp</span>
+</button>
+</section>
+<a href="#second" class="note"><b>News</b><span><strong>SECOND-Grasp</strong> has been accepted to <strong>ICLR&nbsp;2027</strong>!</span><i><svg width="17" height="17" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1 10 10M2 10H10V2"/></svg></i></a>
+<section id="papers"><h2>Selected publications</h2>
+<article id="second">
+<svg class="art" viewBox="0 0 260 165" aria-hidden="true" stroke="#272827" stroke-width="2" fill="none" stroke-linejoin="round">
+<g transform="translate(130 84) rotate(-24)">
+<circle r="42" fill="#ff692b" stroke="#b73d0a"/>
+<g stroke="#ffcc9f" stroke-width="1"><ellipse rx="21" ry="42"/><ellipse rx="35" ry="42"/><ellipse rx="42" ry="18"/><ellipse rx="42" ry="32"/><path d="M0 -42V42M-42 0H42"/></g>
+<g fill="#faf9f4"><path d="M-84 -84h33v48l14 17h-32l-15-21ZM-69 -19h32l10 30-4 22-17 2-12-14Z"/>
+<path d="M-36 -79h17l2 18 35 4 22 19-7 12-26-13-37-3-6-18Z"/>
+<path d="M-7 -78H9L38 -69 57 -43 45 -36 24 -54-7 -60Z"/>
+<path d="M-48 35L-31 33-10 44-11 55-36 54Z"/>
+<circle cx="-53" cy="-17" r="10"/><circle cx="-53" cy="-17" r="5"/><circle cx="-39" cy="35" r="6"/><circle cx="13" cy="-48" r="6"/><circle cx="33" cy="-61" r="6"/></g>
+<g fill="#222"><circle cx="-28" cy="25" r="4"/><circle cx="31" cy="-28" r="4"/><circle cx="-12" cy="42" r="4"/></g>
+</g></svg>
+<div><small>ICLR&nbsp;2027 &nbsp; / &nbsp; Co-first author</small>
+<h3>SECOND-Grasp: Semantic Contact-guided Dexterous Grasping</h3>
+<p>How should a robotic hand hold an object? We combine contact predictions from multiple views with 3D geometry to guide each finger.</p>
+<details><summary>Method</summary><p>Semantic-Geometric Consistency Refinement checks whether contact predictions agree across views and lie on the object’s surface. The refined contacts guide both hand pose estimation and reinforcement learning.</p></details></div>
+</article>
+<article>
+<svg class="art" viewBox="0 0 260 165" aria-hidden="true" fill="none" stroke="#292a28" stroke-width="2">
+<g transform="matrix(1 .42 -1 .42 130 19)">
+<path d="M0 0H115V130H0Z" fill="#faf9f4"/><path d="M0 0H115V130H0ZM0 51H36M60 51H75V0M75 51H94M41 85V130M41 85H90V69" stroke-width="5"/>
+<path d="M19 105V66H49V22H24" stroke="#fa531b" stroke-width="4" stroke-dasharray="7 4"/>
+<circle cx="19" cy="105" r="8" fill="#fa531b"/></g>
+<path d="M132 38c-4-6-13-15-13-23a13 13 0 0 1 26 0c0 8-9 17-13 23Z" fill="#fa531b" stroke="none"/><circle cx="132" cy="15" r="5" fill="white" stroke="none"/></svg>
+<div><small>NeurIPS 2025 &nbsp; / &nbsp; First author</small>
+<h3>Active Test-time Vision-Language Navigation</h3>
+<p>ATENA learns to navigate unfamiliar buildings by asking for feedback when it is unsure whether it reached the goal.</p>
+<div class="links"><a href="https://arxiv.org/abs/2506.06630">Paper<span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></span></a><a href="https://kuai-lab.github.io/neurips2025atena/">Project<span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></span></a><a href="https://github.com/kuai-lab/NeurIPS25_att_vln">Code<span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 11 10 2M2 2H10V10"/></svg></span></a></div></div>
+</article>
+</section>
+</main>
+<footer><a href="mailto:heejuko0203@gmail.com">heejuko0203@gmail.com</a><a href="#top">Back to top ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id), demo=el('demo');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const touch=matchMedia('(pointer: coarse)');
+let x=150,y=190,tx=x,ty=y,gap=44,held=false,busy=false,frame;
+function pose(id,X,Y,angle=0){
+ el(id).setAttribute('transform','translate('+X+' '+Y+') rotate('+angle+')');
+}
+function draw(){
+ // Two-link inverse kinematics with a vertical end effector.
+ const a=218,b=206,dx=x-385,dy=y-285,d=Math.hypot(dx,dy);
+ const theta=Math.atan2(dy,dx)+Math.acos((a*a+d*d-b*b)/(2*a*d));
+ const ex=385+a*Math.cos(theta),ey=285+a*Math.sin(theta);
+ pose('upper',385,285,theta*180/Math.PI);
+ pose('lower',ex,ey,Math.atan2(y-ey,x-ex)*180/Math.PI);
+ pose('elbow',ex,ey);pose('wrist',x,y);
+ pose('left',-gap,50);
+ el('right').setAttribute('transform','translate('+gap+' 50) scale(-1 1)');
+ pose('cube',held?x:150,held?y+85:342);
+ el('shadow').setAttribute('opacity',held ? .32 : 1);
+ el('shadow').setAttribute('cx',held?x:150);
+}
+function track(){
+ x+=(tx-x)*.14;y+=(ty-y)*.14;draw();
+ frame=Math.hypot(tx-x,ty-y)>.1?requestAnimationFrame(track):0;
+}
+function aim(X,Y){
+ if(busy||reduced.matches)return;
+ tx=X;ty=Y;if(!frame)frame=requestAnimationFrame(track);
+}
+demo.onpointermove=e=>{
+ if(e.pointerType==='touch')return;
+ const box=demo.getBoundingClientRect();
+ aim(91+151*(e.clientX-box.left)/box.width,140+65*(e.clientY-box.top)/box.height);
+};
+demo.onpointerleave=()=>aim(150,190);
+function move(X,Y,G,ms){
+ const start=performance.now(),sx=x,sy=y,sg=gap;
+ return new Promise(done=>{
+ function step(now){
+ const t=reduced.matches?1:Math.min(1,(now-start)/ms),u=t*t*(3-2*t);
+ x=sx+(X-sx)*u;y=sy+(Y-sy)*u;gap=sg+(G-sg)*u;draw();
+ if(t<1)requestAnimationFrame(step);else done();
+ }
+ requestAnimationFrame(step);
+ });
+}
+function hint(){
+ el('hint').textContent=(touch.matches?'Tap':(reduced.matches?'Click':'Move your cursor · Click'))+(held?' to release':' to grasp');
+ demo.setAttribute('aria-pressed',String(held));
+ demo.setAttribute('aria-label',held?'Put down the cube':'Pick up the cube');
+}
+demo.onclick=async()=>{
+ if(busy)return;
+ busy=true;cancelAnimationFrame(frame);frame=0;
+ await move(150,190,gap,240);
+ await move(150,257,gap,360);
+ await move(150,257,held?44:32,185);
+ held=!held;hint();
+ await move(150,held?157:190,gap,490);
+ busy=false;
+};
+draw();hint();
+</script>
+</body>
 </html>
